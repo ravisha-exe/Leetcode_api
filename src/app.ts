@@ -7,7 +7,7 @@ import { createClient } from './client.ts';
 import { createData } from './data.ts';
 import { createInsightsService, InsightsError } from './insights.ts';
 import { specification } from './openapi.ts';
-const publicRoot = fileURLToPath(new URL('../public/',import.meta.url));
+const publicRoot = fileURLToPath(new URL('../public/dashboard/',import.meta.url));
 
 export function createApp(options: {fetcher?:typeof fetch; clock?:()=>number} = {}) {
   const app=express();
@@ -51,3 +51,6 @@ export function createApp(options: {fetcher?:typeof fetch; clock?:()=>number} = 
   });
   return app;
 }
+
+// Serverless-compatible Express entry point; standalone server remains in server.ts.
+export default createApp();
