@@ -2,6 +2,16 @@
 
 An independent TypeScript + Express REST API for public LeetCode data, with a responsive analytics dashboard and interactive API documentation. Unofficial and not affiliated with LeetCode.
 
+## Live demo
+
+- [Dashboard](https://leet-insights-api.vercel.app/dashboard/)
+- [Swagger API documentation](https://leet-insights-api.vercel.app/api-docs/)
+- API base URL: `https://leet-insights-api.vercel.app/api/v1`
+- [Health check](https://leet-insights-api.vercel.app/api/v1/health)
+- [OpenAPI specification](https://leet-insights-api.vercel.app/openapi.json)
+
+The primary deployment runs on Vercel (`vercel-ready` branch). The Render deployment is retained as a backup.
+
 ## Architecture
 
 Browser / Postman → REST routes (Express) → validated query + short-lived cache → public LeetCode GraphQL endpoint → JSON response.
@@ -47,6 +57,6 @@ All paths are relative to /api/v1. No credentials, private submissions or paid-o
 Import `postman/LeetCode-Insights.postman_collection.json` into Postman. Set collection variable `baseUrl` (default local server), `username`, `otherUsername`, and run. Some remote requests can fail if LeetCode changes or limits its unofficial GraphQL endpoint. The automated HTTP tests use explicitly mocked upstream responses.
 
 ## Configuration and deployment
-Set PORT (default 3000), TRUST_PROXY (default 0; only set to the real trusted proxy hop count), and optionally CORS_ORIGIN for an external web frontend. The dashboard is same-origin. Input validation, 60 requests/minute/IP, an 8s upstream timeout, and bounded short-lived per-process caches protect the new endpoints. Use HTTPS and proper access policies for real deployment. Do not scrape or use the API in violation of LeetCode's terms; its availability is outside this project's control. No production service has been deployed.
+Set PORT (default 3000), TRUST_PROXY (default 0; only set to the real trusted proxy hop count), and optionally CORS_ORIGIN for an external web frontend. The dashboard is same-origin. Input validation, 60 requests/minute/IP, an 8s upstream timeout, and bounded short-lived per-process caches protect the new endpoints. Use HTTPS and proper access policies for real deployment. Do not scrape or use the API in violation of LeetCode's terms; its availability is outside this project's control. Production links are provided above.
 
 Run the collection using the bundled Postman CLI runner: `npm run test:postman` (start the server first).
