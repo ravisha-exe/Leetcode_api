@@ -41,7 +41,7 @@ npm start
 | /problems/:slug | Problem metadata |
 | /tags | Problem topic tags |
 
-All paths are relative to /api/v1. No credentials, private submissions or paid-only problem content are accepted or exposed. Analytics include distinct solved counts, acceptance rate (accepted submissions/all submissions), 30-day UTC activity, and longest streak in the returned calendar. Zero denominators return null.
+All paths are relative to /api/v1. No credentials, private submissions or paid-only problem content are accepted or exposed. Analytics include distinct solved counts, acceptance rate (accepted submissions/all submissions), complete public UTC submission history for all years listed by LeetCode, current and longest streak, lifetime active days and submissions, and backwards-compatible 30-day activity. Each calendar year is validated against its official active-day count; missing years produce an upstream-data error rather than false zeros. Current streak is consecutive days through today or yesterday (UTC); the LeetCode calendar streak is separately reported. For a private calendar, profile metrics remain available and activity metrics are null, not zero. Zero denominators return null.
 
 ## Postman
 Import `postman/LeetCode-Insights.postman_collection.json` into Postman. Set collection variable `baseUrl` (default local server), `username`, `otherUsername`, and run. Some remote requests can fail if LeetCode changes or limits its unofficial GraphQL endpoint. The automated HTTP tests use explicitly mocked upstream responses.

@@ -72,7 +72,7 @@
             "type": "text/javascript",
             "exec": [
               "pm.test('Expected HTTP 200', () => pm.response.to.have.status(200));",
-              "pm.test('Progress and 30 days', () => { const body=pm.response.json(); pm.expect(body.solved).to.be.a('number'); pm.expect(body.activity.activityLast30).to.have.lengthOf(30); });"
+              "pm.test('Progress and 30 days', () => { const body=pm.response.json(); pm.expect(body.solved).to.be.a('number'); if(body.activity.historyComplete){pm.expect(body.activity.activityLast30).to.have.lengthOf(30);pm.expect(body.activity.activityAllTime.length).to.eql(body.activity.totalActiveDays);pm.expect(body.activity.activityAllTime.reduce((n,d)=>n+d.submissions,0)).to.eql(body.activity.totalSubmissions);}else{pm.expect(body.activity.unavailableReason).to.eql('CALENDAR_PRIVATE');pm.expect(body.activity.totalActiveDays).to.eql(null);} });"
             ]
           }
         }

@@ -32,7 +32,7 @@
   <form id="search"><label for="users">LeetCode username(s)</label><div class="input-row"><input id="users" name="users" placeholder="leetcode, neetcode" required autocomplete="off" maxlength="152"><button>Analyze profiles</button></div><small>Enter one username or 2-3 comma-separated usernames. No sign-in required.</small></form>
   <p id="status" role="status" aria-live="polite"></p><section id="results" aria-label="Profile results"></section>
   <section class="info" aria-labelledby="features"><h2 id="features">Track and compare LeetCode progress</h2>
-    <p>See how many problems a public profile has solved by difficulty, compare completion and submission acceptance rates, and understand recent coding consistency with a 30-day activity heatmap.</p>
+    <p>See how many problems a public profile has solved by difficulty, compare completion and submission acceptance rates, and understand recent coding consistency with a lifetime activity history and interactive monthly, quarterly and yearly graphs.</p>
     <ul><li>Profile details, solved counts, badges and topic skills</li><li>Public submission history, programming languages and contest rankings</li><li>Daily coding challenge and searchable public problem metadata</li></ul>
   </section>
   <section class="info" aria-labelledby="api-examples"><h2 id="api-examples">Use the LeetCode REST API</h2>
@@ -43,6 +43,6 @@
   </section>
   <footer>Unofficial LeetCode API. Independent project; not affiliated with LeetCode.</footer>
 </main>
-<script src="/dashboard/app.js" defer></script>
+<script type="module" src="/dashboard/app.js"></script>
 </body>
 </html>

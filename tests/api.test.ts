@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createApp} from '../src/app.ts';
 import type {Server} from 'node:http';
-const fixture=(username:string)=>({allQuestionsCount:[{difficulty:'All',count:100},{difficulty:'Easy',count:30},{difficulty:'Medium',count:50},{difficulty:'Hard',count:20}],matchedUser:{username,profile:{ranking:123},submitStats:{acSubmissionNum:[{difficulty:'All',count:10,submissions:12},{difficulty:'Easy',count:5},{difficulty:'Medium',count:4},{difficulty:'Hard',count:1}],totalSubmissionNum:[{difficulty:'All',count:10,submissions:20}]},submissionCalendar:'{}'}});
+const fixture=(username:string)=>({allQuestionsCount:[{difficulty:'All',count:100},{difficulty:'Easy',count:30},{difficulty:'Medium',count:50},{difficulty:'Hard',count:20}],matchedUser:{username,profile:{ranking:123},submitStats:{acSubmissionNum:[{difficulty:'All',count:10,submissions:12},{difficulty:'Easy',count:5},{difficulty:'Medium',count:4},{difficulty:'Hard',count:1}],totalSubmissionNum:[{difficulty:'All',count:10,submissions:20}]},userCalendar:{activeYears:[],streak:0,totalActiveDays:0,submissionCalendar:'{}'}}});
 const fake:typeof fetch=async(_url,init)=>{
   const {query,variables}=JSON.parse(String(init?.body));
   if(query.includes('CodingInsights'))return Response.json({data:variables.username==='missing'?{allQuestionsCount:[],matchedUser:null}:fixture(variables.username)});

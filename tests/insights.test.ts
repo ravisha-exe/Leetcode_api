@@ -14,7 +14,7 @@ function fixture(username = 'alice', solved = 30) {
         acSubmissionNum: [count('Medium',10),count('All',solved,40),count('Hard',0),count('Easy',20)],
         totalSubmissionNum: [count('All',solved,80)],
       },
-      submissionCalendar: JSON.stringify({[epoch(-3)]:2,[epoch(-1)]:1,[epoch(0)]:2}),
+      userCalendar: {activeYears:[2026],streak:2,totalActiveDays:3,submissionCalendar:JSON.stringify({[epoch(-3)]:2,[epoch(-1)]:1,[epoch(0)]:2})},
     },
   };
 }
@@ -34,6 +34,9 @@ test('computes difficulty-independent completion and accepted submission rate', 
   assert.deepEqual(result.breakdown.map(i=>i.solved),[20,10,0]);
   assert.equal(result.activity.currentStreak,2);
   assert.equal(result.activity.activeDaysLast30,3);
+  assert.equal(result.activity.totalActiveDays,3);
+  assert.equal(result.activity.totalSubmissions,5);
+  assert.equal(result.activity.historyComplete,true);
   assert.equal(result.activity.submissionsLast30,5);
   assert.equal(result.activity.activityLast30.length,30);
 });
@@ -65,4 +68,58 @@ test('distinguishes missing users and upstream failures; does not cache errors',
   assert.equal(calls,2);
   const failed = createInsightsService(async () => new Response('offline',{status:503}));
   await assert.rejects(failed.load('alice'),{status:502});
+});
+
+test('lifetime activity reconciles upstream years, deduplicates days and crosses New Year',async()=>{
+  const date = Date.UTC(2026,0,2);
+  const raw = (year:number,month:number,d:number,count:number) => JSON.stringify({[Date.UTC(year,month,d)/1000]:count});
+  const f=fixture();
+  f.matchedUser.userCalendar={activeYears:[2024,2025,2026],streak:1,totalActiveDays:1,submissionCalendar:raw(2026,0,1,3)};
+  const history={2024:{activeYears:[2024,2025,2026],streak:1,totalActiveDays:1,submissionCalendar:raw(2024,1,29,2)},2025:{activeYears:[2024,2025,2026],streak:1,totalActiveDays:1,submissionCalendar:raw(2025,11,31,4)}};
+  const stats=summarize(f,date,history).activity;
+  assert.equal(stats.totalActiveDays,3);
+  assert.equal(stats.totalSubmissions,9);
+  assert.equal(stats.currentStreak,2);
+  assert.equal(stats.longestStreakInCalendar,2);
+  assert.equal(stats.todayActive,false);
+  assert.equal(stats.lastActiveDate,'2026-01-01');
+  assert.deepEqual(stats.activeYears,[2024,2025,2026]);
+  assert.equal(stats.firstActiveDate,'2024-02-29');
+  assert.equal(stats.leetCodeCalendarStreak,1);
+  assert.throws(()=>summarize(f,date,{2025:history[2025]}),{status:502});
+  assert.throws(()=>summarize(f,date,{...history,2024:{...history[2024],totalActiveDays:2}}),{status:502});
+  let calls=0;
+  const service=createInsightsService(async(_url,init)=>{
+    calls++; const query=JSON.parse(String(init?.body)).query;
+    return Response.json({data:query.includes('CodingHistory') ? {matchedUser:{y2024:history[2024],y2025:history[2025]}} : f});
+  },()=>date);
+  assert.equal((await service.load('alice')).activity.totalActiveDays,3);
+  assert.equal(calls,2);
+  await service.load('ALICE');
+  assert.equal(calls,2);
+});
+test('empty calendar is valid but malformed counts are not',()=>{
+  const a=calendarStats('{}',now);
+  assert.equal(a.totalActiveDays,0);
+  assert.equal(a.currentStreak,0);
+  assert.equal(a.lastActiveDate,null);
+  assert.equal(a.activityAllTime.length,0);
+  assert.throws(()=>calendarStats('{"invalid":3}',now),{status:502});
+  assert.throws(()=>calendarStats(JSON.stringify({[epoch(0)]:-1}),now),{status:502});
+  assert.equal(calendarStats([JSON.stringify({[epoch(0)]:3}),JSON.stringify({[epoch(0)]:3})],now).totalSubmissions,3);
+});
+test('private calendar never becomes fabricated zeroes or bypasses permission',async()=>{
+  const f=fixture(),privateProfile={...f,matchedUser:{...f.matchedUser,userCalendar:null}};
+  const service=createInsightsService(async()=>Response.json({data:privateProfile,errors:[{message:'no permission to check the calendar.',path:['matchedUser','userCalendar']}]}),()=>now);
+  const r=await service.load('private-user');assert.equal(r.solved,30);assert.equal(r.activity.historyComplete,false);assert.equal(r.activity.totalActiveDays,null);assert.equal(r.activity.currentStreak,null);assert.equal(r.activity.activityAllTime.length,0);
+  const broken=createInsightsService(async()=>Response.json({data:privateProfile,errors:[{message:'unexpected failure',path:['matchedUser','userCalendar']}]}),()=>now);
+  await assert.rejects(broken.load('broken'),{status:502});
+});
+test('permission error bubbling null does not erase public profile statistics',async()=>{
+  let calls=0;
+  const service=createInsightsService(async(_url,init)=>{
+    calls++;const q=JSON.parse(String(init?.body)).query;
+    return q.includes('CodingBasic')?Response.json({data:fixture()}):Response.json({data:{matchedUser:null},errors:[{message:'no permission to check the calendar.',path:['matchedUser','userCalendar']}]});
+  },()=>now);
+  const p=await service.load('alice');assert.equal(p.solved,30);assert.equal(p.activity.historyComplete,false);assert.equal(p.activity.totalActiveDays,null);assert.equal(calls,2);
 });

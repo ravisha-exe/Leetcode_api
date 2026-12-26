@@ -7,7 +7,7 @@ function op(summary:string,parameters:object[]=[]){
 const user='/api/v1/users/{username}';
 export const specification={openapi:'3.0.3',info:{title:'LeetCode Insights API',version:'1.0.0',description:'Unofficial public LeetCode analytics and problem metadata. No login credentials accepted.'},servers:[{url:'/'}],paths:{
   '/api/v1/health':op('Local service health'),
-  '/api/v1/insights/{username}':op('Progress analytics, acceptance rate and activity',[username]),
+  '/api/v1/insights/{username}':op('Progress analytics, current and longest streak, lifetime active days and daily submission history',[username]),
   '/api/v1/compare':op('Compare 2 or 3 profiles',[{...text('users','Comma-separated distinct usernames'),required:true}]),
   [user]:op('Public user profile',[username]),
   [user+'/badges']:op('Public badges',[username]),
