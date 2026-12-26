@@ -5,9 +5,9 @@ An independent TypeScript + Express REST API for public LeetCode data, with a re
 
 ## Cloudflare deployment
 
-- [Live dashboard](https://leet-insights-api.ravisha3110.workers.dev/dashboard/)
-- [Swagger API documentation](https://leet-insights-api.ravisha3110.workers.dev/api-docs/)
-- API base URL: https://leet-insights-api.ravisha3110.workers.dev/api/v1
+- [Live dashboard](https://leetcodeapi.devhubx.workers.dev/dashboard/)
+- [Swagger API documentation](https://leetcodeapi.devhubx.workers.dev/api-docs/)
+- API base URL: https://leetcodeapi.devhubx.workers.dev/api/v1
 
 The Cloudflare Worker entry point is src/worker.ts and shares the existing validated public LeetCode data and insights modules. 
 Run npm ci, npm run build:cloudflare and npm test. Deploy the JavaScript modules in dist/worker (worker.js, insights.js, client.js, data.js and openapi.js) using the Cloudflare Workers direct upload API with worker.js as the main module, compatibility date 2026-12-26, a static assets binding ASSETS for public/ (retain the Google Search Console verification file authorized for this hostname), and the API_RATE_LIMIT binding (namespace 3110, 60 requests per 60 seconds).
