@@ -5,7 +5,7 @@ const monthStart=(y,m)=>Date.UTC(y,m,1);
 export function periodRange(period,month,asOf,firstActiveDate){
   const end=date(asOf),[y,m]=month.split('-').map(Number);
   let start,boundary;
-  if(period==='past'){start=end-364*DAY;boundary=end;}
+  if(period==='past'){const as=new Date(end),priorYear=as.getUTCFullYear()-1,priorMonth=as.getUTCMonth(),lastDay=new Date(Date.UTC(priorYear,priorMonth+1,0)).getUTCDate();start=Date.UTC(priorYear,priorMonth,Math.min(as.getUTCDate(),lastDay));boundary=end;}
   else if(period==='all'){start=date(firstActiveDate||asOf);boundary=end;}
   else if(period==='year'){start=monthStart(y,0);boundary=monthStart(y+1,0)-DAY;}
   else if(period==='quarter'){const q=Math.floor((m-1)/3)*3;start=monthStart(y,q);boundary=monthStart(y,q+3)-DAY;}
@@ -27,7 +27,7 @@ export function heatmapCells(days){
   // Each month is its own block. Columns represent weeks, rows Sunday–Saturday.
   if(!days.length)return [];
   const offset=new Date(days[0].date+'T00:00:00Z').getUTCDay();
-  return days.map((d,i)=>({...d,row:(offset+i)%7+1,column:Math.floor((offset+i)/7)+1,level:d.submissions===0?0:d.submissions<=2?1:d.submissions<=5?2:d.submissions<=9?3:4}));
+  return days.map((d,i)=>({...d,row:(offset+i)%7+1,column:Math.floor((offset+i)/7)+1,level:d.submissions===0?0:d.submissions===1?1:d.submissions===2?2:3}));
 }
 export function yearSections(groups){
   const years=[];

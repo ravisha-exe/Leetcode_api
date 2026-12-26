@@ -21,7 +21,7 @@ function graph(activity){
   const chart=make('div',null,'heatmap-chart');
   const detail=make('p','Hover or select a square to see its date and submission count.','day-detail');detail.setAttribute('aria-live','polite');
   const legend=make('div',null,'legend');legend.append(make('span','Less'));
-  for(const [level,label] of [[0,'0'],[1,'1-2'],[2,'3-5'],[3,'6-9'],[4,'10+']]){const square=make('i',null,'level-'+level);square.title=label+' submissions';square.setAttribute('aria-label',square.title);legend.append(square);}
+  for(const [level,label] of [[0,'0'],[1,'1'],[2,'2'],[3,'3 or more']]){const square=make('i',null,'level-'+level);square.title=label+' submissions';square.setAttribute('aria-label',square.title);legend.append(square);}
   legend.append(make('span','More'));
   const tabButtons=[];
   function renderStrip(groups){
@@ -38,7 +38,7 @@ function graph(activity){
         tile.addEventListener('focus',()=>{detail.textContent=tile.title;});
         grid.append(tile);
       }
-      const label=make('span',niceMonth(group.month).split(' ')[0],'heatmap-month-label');label.title=niceMonth(group.month);label.setAttribute('aria-label',label.title);
+      const label=make('span',niceMonth(group.month).split(' ')[0],'heatmap-month-label');label.title=niceMonth(group.month);label.setAttribute('aria-label',label.title);if(period==='past'&&group===groups[0]&&group.days.length<7)label.style.visibility='hidden';
       month.append(grid,label);strip.append(month);
     }
     scroll.append(strip);return scroll;
