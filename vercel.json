@@ -1,1 +1,43 @@
-{"framework":"express","buildCommand":"npm run build","rewrites":[{"source":"/dashboard","destination":"/dashboard/index.html"},{"source":"/dashboard/","destination":"/dashboard/index.html"}]}
+{
+  "framework": "express",
+  "buildCommand": "npm run build",
+  "rewrites": [
+    {
+      "source": "/dashboard",
+      "destination": "/dashboard/index.html"
+    },
+    {
+      "source": "/dashboard/",
+      "destination": "/dashboard/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ],
+      "source": "/api/v1/:path*"
+    },
+    {
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ],
+      "source": "/openapi.json"
+    },
+    {
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ],
+      "source": "/"
+    }
+  ]
+}

@@ -1,3 +1,48 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LeetCode Insights</title><link rel="stylesheet" href="/dashboard/style.css"></head>
-<body><main><header><div class="badge">DEVELOPER ANALYTICS · v1</div><h1>LeetCode <span>Insights</span></h1><p>Turn public coding statistics into a clear picture of your progress. Compare up to three profiles.</p><a href="/api-docs">Explore API docs ↗</a></header>
-<form id="search"><label for="users">LeetCode username(s)</label><div class="input-row"><input id="users" name="users" placeholder="alice, bob" required autocomplete="off" maxlength="152"><button>Analyze profiles</button></div><small>Enter one username or 2–3 comma-separated usernames. No sign-in required.</small></form><p id="status" role="status" aria-live="polite"></p><section id="results" aria-label="Profile results"></section><footer>Unofficial LeetCode API • Independent project; not affiliated with LeetCode.</footer></main><script src="/dashboard/app.js" defer></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LeetCode Insights API - Free Profile &amp; Progress Tracker</title>
+  <meta name="description" content="Explore public LeetCode profiles, solved problems, acceptance rates, activity streaks and contest history. Compare coding progress or use the free REST API.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://leet-insights-api.vercel.app/dashboard/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LeetCode Insights API">
+  <meta property="og:title" content="LeetCode Insights API - Free Profile &amp; Progress Tracker">
+  <meta property="og:description" content="Analyze public LeetCode stats, progress, activity and compare up to three profiles. No sign-in required.">
+  <meta property="og:url" content="https://leet-insights-api.vercel.app/dashboard/">
+  <meta property="og:image" content="https://leet-insights-api.vercel.app/dashboard/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LeetCode Insights API dashboard preview with coding progress bars">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LeetCode Insights API - Free Profile &amp; Progress Tracker">
+  <meta name="twitter:description" content="Explore public coding progress, compare profiles and try the REST API.">
+  <meta name="twitter:image" content="https://leet-insights-api.vercel.app/dashboard/og-image.jpg">
+  <meta name="twitter:image:alt" content="LeetCode Insights API dashboard preview">
+  <link rel="icon" href="/dashboard/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dashboard/style.css">
+</head>
+<body>
+<main>
+  <header><div class="badge">DEVELOPER ANALYTICS / v1</div><h1>LeetCode <span>Insights API</span></h1>
+  <p>Free LeetCode profile analysis and coding progress tracking. Explore public solved problems, acceptance rates, streaks and activity, and compare up to three profiles.</p>
+  <nav aria-label="Project navigation"><a href="/api-docs/">Interactive API documentation</a> <span aria-hidden="true">|</span> <a href="#api-examples">API examples</a></nav></header>
+  <form id="search"><label for="users">LeetCode username(s)</label><div class="input-row"><input id="users" name="users" placeholder="leetcode, neetcode" required autocomplete="off" maxlength="152"><button>Analyze profiles</button></div><small>Enter one username or 2-3 comma-separated usernames. No sign-in required.</small></form>
+  <p id="status" role="status" aria-live="polite"></p><section id="results" aria-label="Profile results"></section>
+  <section class="info" aria-labelledby="features"><h2 id="features">Track and compare LeetCode progress</h2>
+    <p>See how many problems a public profile has solved by difficulty, compare completion and submission acceptance rates, and understand recent coding consistency with a 30-day activity heatmap.</p>
+    <ul><li>Profile details, solved counts, badges and topic skills</li><li>Public submission history, programming languages and contest rankings</li><li>Daily coding challenge and searchable public problem metadata</li></ul>
+  </section>
+  <section class="info" aria-labelledby="api-examples"><h2 id="api-examples">Use the LeetCode REST API</h2>
+    <p>Developers can use JSON endpoints to build their own dashboards, portfolio widgets and coding progress tools. No API key or LeetCode password is required. Try requests in the <a href="/api-docs/">Swagger API documentation</a>.</p>
+    <h3>Example: get public profile insights</h3><pre><code>GET /api/v1/insights/leetcode</code></pre>
+    <h3>Example: compare two profiles</h3><pre><code>GET /api/v1/compare?users=leetcode,neetcode</code></pre>
+    <p>Data comes from public LeetCode resources, so availability depends on the upstream service. Requests are rate limited. See the <a href="/openapi.json">OpenAPI specification</a> for integration details.</p>
+  </section>
+  <footer>Unofficial LeetCode API. Independent project; not affiliated with LeetCode.</footer>
+</main>
+<script src="/dashboard/app.js" defer></script>
+</body>
+</html>
