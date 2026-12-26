@@ -1,1 +1,1 @@
-{"framework":"express","rewrites":[{"source":"/dashboard","destination":"/dashboard/index.html"},{"source":"/dashboard/","destination":"/dashboard/index.html"}]}
+{"framework":"express","buildCommand":"npm run build","rewrites":[{"source":"/dashboard","destination":"/dashboard/index.html"},{"source":"/dashboard/","destination":"/dashboard/index.html"}]}
