@@ -1,0 +1,22 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createWorker } from '../src/worker.ts';
+const env={ASSETS:{fetch:async()=>new Response('asset')},API_RATE_LIMIT:{limit:async()=>({success:true})}};
+test('worker preserves API paths, error statuses, asset routing and cache',async()=>{
+  const saved=new Map<string,Response>(), pending:Promise<unknown>[]=[];
+  const cache={match:async (r:Request)=>saved.get(r.url)?.clone(),put:async(r:Request,res:Response)=>{saved.set(r.url,res.clone());}};
+  let calls=0;
+  const w=createWorker({cache,fetcher:async()=>{calls++;return Response.json({data:{activeDailyCodingChallengeQuestion:{date:'2026-01-01'}}});}});
+  const ctx={waitUntil:(p:Promise<unknown>)=>{pending.push(p);}};
+  const req=(path:string,method='GET')=>new Request('https://example.workers.dev'+path,{method});
+  const health=await w.fetch(req('/api/v1/health'),env,ctx);assert.equal(health.status,200);assert.equal((await health.json()).status,'ok');
+  const a=await w.fetch(req('/api/v1/daily'),env,ctx);assert.equal(a.headers.get('X-Edge-Cache'),'MISS');await Promise.all(pending);
+  const b=await w.fetch(req('/api/v1/daily'),env,ctx);assert.equal(b.headers.get('X-Edge-Cache'),'HIT');assert.equal(calls,1);
+  assert.equal((await w.fetch(req('/api/v1/compare?users=alice,ALICE'),env,ctx)).status,400);
+  assert.equal((await w.fetch(req('/api/v1/problems?limit=1&limit=2'),env,ctx)).status,400);
+  assert.equal((await w.fetch(req('/api/v1/unknown'),env,ctx)).status,404);
+  assert.equal((await w.fetch(req('/api/v1/daily','POST'),env,ctx)).status,405);
+  assert.equal((await w.fetch(req('/dashboard'),env,ctx)).status,308);
+  assert.equal(await(await w.fetch(req('/dashboard/'),env,ctx)).text(),'asset');
+  assert.equal((await w.fetch(req('/api/v1/health'),{...env,API_RATE_LIMIT:{limit:async()=>({success:false})}},ctx)).status,429);
+});
