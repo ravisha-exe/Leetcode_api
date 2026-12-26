@@ -4,13 +4,13 @@ An independent TypeScript + Express REST API for public LeetCode data, with a re
 
 ## Live demo
 
-- [Dashboard](https://leet-insights-api.vercel.app/dashboard/)
-- [Swagger API documentation](https://leet-insights-api.vercel.app/api-docs/)
-- API base URL: `https://leet-insights-api.vercel.app/api/v1`
-- [Health check](https://leet-insights-api.vercel.app/api/v1/health)
-- [OpenAPI specification](https://leet-insights-api.vercel.app/openapi.json)
+- [Dashboard](https://leet-insights-api.ravisha3110.workers.dev/dashboard/)
+- [Swagger API documentation](https://leet-insights-api.ravisha3110.workers.dev/api-docs/)
+- API base URL: `https://leet-insights-api.ravisha3110.workers.dev/api/v1`
+- [Health check](https://leet-insights-api.ravisha3110.workers.dev/api/v1/health)
+- [OpenAPI specification](https://leet-insights-api.ravisha3110.workers.dev/openapi.json)
 
-The primary deployment runs on Vercel (`vercel-ready` branch). The Render deployment is retained as a backup.
+The primary deployment runs on Cloudflare Workers (`cloudflare-ready` branch). The Vercel and Render deployments are retained as backups.
 
 ## Architecture
 
